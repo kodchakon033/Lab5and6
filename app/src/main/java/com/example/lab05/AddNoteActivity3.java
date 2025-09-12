@@ -1,6 +1,7 @@
 package com.example.lab05;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -15,6 +16,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import java.util.Date;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
 
 public class AddNoteActivity3 extends AppCompatActivity {
     Button submitButton;
@@ -54,6 +57,14 @@ public class AddNoteActivity3 extends AppCompatActivity {
 
                 // แสดงข้อมูลโน้ตใน TextView
                 display.setText(note.display());
+
+                NoteEntity entity = NoteMapper.toEntity(note);
+
+                Context context = v.getContext();
+                Executors.newSingleThreadExecutor().execute(() ->{
+                    AppDatabase.getInstance(context).noteDao().insert(entity);
+                        }
+                );
             }
         });
         Button button = findViewById(R.id.backBTN);
@@ -65,5 +76,7 @@ public class AddNoteActivity3 extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+
     }
 }
