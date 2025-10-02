@@ -37,4 +37,8 @@ public class note {
 
     //System.out.println(title+":"+content+"("+createdDate+")");
 
+    public String display(){
+
+        return null;
+    }
 }
